@@ -1,4 +1,4 @@
-from typing import Annotated, Dict
+from typing import Annotated
 
 from fastapi import FastAPI, Path, Query
 
@@ -11,32 +11,32 @@ app = FastAPI(
 
 
 @app.get("/")
-async def welcome_to() -> Dict:
+async def welcome_to() -> dict:
     return {"message": "Welcome to FastAPI!"}
 
 
 @app.get("/welcome/{name}")
-async def welcome_user(name: str) -> Dict:
+async def welcome_user(name: str) -> dict:
     return {"user": f"Welcome to FastAPI app, {name}!"}
 
 
 @app.get("/welcome/{first_name}/{last_name}")
-async def welcome_user_full_name(first_name: str, last_name: str) -> Dict:
+async def welcome_user_full_name(first_name: str, last_name: str) -> dict:
     return {"user": f" Welcome to FastAPI app, {first_name} {last_name}"}
 
 
 @app.get("/order/{order_id}")
-async def order(order_id: int) -> Dict:
+async def order(order_id: int) -> dict:
     return {"id": order_id}
 
 
 @app.get("/user/profile")
-async def profile() -> Dict:
+async def profile() -> dict:
     return {"profile": "View profile user"}
 
 
 @app.get("/user/{user_name}")
-async def user(user_name: str) -> Dict:
+async def user(user_name: str) -> dict:
     return {"user": f"{user_name}"}
 
 
