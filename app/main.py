@@ -18,3 +18,8 @@ async def welcome_to() -> Dict:
 @app.get("/welcome/{user}")
 async def welcome_user(user: str) -> Dict:
     return {"user": f"Welcome to FastAPI app, {user}!"}
+
+
+@app.get("/welcome/{first_name}/{last_name}")
+def welcome_user_full_name(first_name: str, last_name: str) -> Dict:
+    return {"user": f" Welcome to FastAPI app, {first_name} {last_name}"}
