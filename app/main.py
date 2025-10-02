@@ -1,4 +1,4 @@
-from typing import Dict
+from typing import Dict, Optional
 
 from fastapi import FastAPI
 
@@ -41,7 +41,7 @@ async def user(user_name: str) -> Dict:
 
 
 @app.get("/user")
-async def login(username: str, age: int) -> Dict:
+async def login(username: str, age: Optional[int] = None) -> Dict:
     return {"user": username, "age": age}
 
 
