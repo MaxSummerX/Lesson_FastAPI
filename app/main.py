@@ -67,3 +67,13 @@ async def get_employee(name: str, department: str, company: str) -> dict:
 @app.get("/products/{product_id}")
 async def detail_view(product_id: int) -> dict:
     return {"product": f"Stock number {product_id}"}
+
+
+@app.get("/users/{name}")
+async def get_user(name: Annotated[str, Path(min_length=4, max_length=20, description="Enter your name")]) -> dict:
+    return {"user_name": name}
+
+
+@app.get("/category/{category_id}/products")
+async def category(category_id: Annotated[int, Path(gt=0, description="Category ID")], page: int) -> dict:
+    return {"category_id": category_id, "page": page}
