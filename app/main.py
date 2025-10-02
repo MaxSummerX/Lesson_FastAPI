@@ -48,3 +48,8 @@ async def login(username: str, age: Optional[int] = None) -> Dict:
 @app.get("/employee/{name}/company/{company}")
 async def get_employee(name: str, department: str, company: str) -> Dict:
     return {"employee": name, "Company": company, "Department": department}
+
+
+@app.get("/products/{product_id}")
+async def detail_view(product_id: int) -> Dict:
+    return {"product": f"Stock number {product_id}"}
