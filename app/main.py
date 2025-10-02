@@ -48,6 +48,15 @@ async def login(
     return {"user": username, "age": age}
 
 
+@app.get("/user")
+async def search(
+    people: Annotated[
+        list[str], Query(min_length=1, max_length=5, description="list of user names", example=["Tom", "Sam"])
+    ],
+) -> dict:
+    return {"user": people}
+
+
 @app.get("/employee/{name}/company/{company}")
 async def get_employee(name: str, department: str, company: str) -> dict:
     return {"employee": name, "Company": company, "Department": department}
