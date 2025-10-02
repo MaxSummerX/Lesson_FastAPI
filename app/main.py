@@ -38,3 +38,13 @@ async def profile() -> Dict:
 @app.get("/user/{user_name}")
 async def user(user_name: str) -> Dict:
     return {"user": f"{user_name}"}
+
+
+@app.get("/user")
+async def login(username: str, age: int) -> Dict:
+    return {"user": username, "age": age}
+
+
+@app.get("/employee/{name}/company/{company}")
+async def get_employee(name: str, department: str, company: str) -> Dict:
+    return {"employee": name, "Company": company, "Department": department}
