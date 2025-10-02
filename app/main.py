@@ -4,7 +4,7 @@ from typing import Dict
 app = FastAPI(
     # docs_url=None,  # Disable docs (Swagger UI)
     # redoc_url=None,  # Disable redoc
-    #     openapi_url=None
+    # openapi_url=None
 )
 
 
@@ -14,5 +14,5 @@ async def welcome_to() -> Dict:
 
 
 @app.get("/welcome/{user}")
-async def welcome_user(user: str) -> Dict:gi
+async def welcome_user(user: str) -> Dict:
     return {"user": f"Welcome to FastAPI app, {user}!"}
