@@ -21,5 +21,10 @@ async def welcome_user(user: str) -> Dict:
 
 
 @app.get("/welcome/{first_name}/{last_name}")
-def welcome_user_full_name(first_name: str, last_name: str) -> Dict:
+async def welcome_user_full_name(first_name: str, last_name: str) -> Dict:
     return {"user": f" Welcome to FastAPI app, {first_name} {last_name}"}
+
+
+@app.get("/order/{order_id}")
+async def order(order_id: int) -> Dict:
+    return {"id": order_id}
