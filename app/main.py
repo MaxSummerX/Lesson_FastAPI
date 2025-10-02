@@ -1,6 +1,6 @@
-from typing import Dict, Optional
+from typing import Dict
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Path
 
 
 app = FastAPI(
@@ -40,16 +40,20 @@ async def user(user_name: str) -> Dict:
     return {"user": f"{user_name}"}
 
 
-@app.get("/user")
-async def login(username: str, age: Optional[int] = None) -> Dict:
+# Path реализация
+@app.get("/user/{username}/{age}")
+async def login(
+    username: str = Path(min_length=3, max_length=15, description="Enter your username", example="Maksim"),
+    age: int = Path(ge=0, le=100, description="Enter your age"),
+) -> dict:
     return {"user": username, "age": age}
 
 
 @app.get("/employee/{name}/company/{company}")
-async def get_employee(name: str, department: str, company: str) -> Dict:
+async def get_employee(name: str, department: str, company: str) -> dict:
     return {"employee": name, "Company": company, "Department": department}
 
 
 @app.get("/products/{product_id}")
-async def detail_view(product_id: int) -> Dict:
+async def detail_view(product_id: int) -> dict:
     return {"product": f"Stock number {product_id}"}
