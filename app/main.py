@@ -10,8 +10,8 @@ app = FastAPI(
 )
 
 profiles_dict = {
-    "alex": {"name": "Alex", "age": 33, "phone": "+11111111111", "email": "alex@my-site.com"},
-    "john": {"name": "John", "age": 25, "phone": "+10000000000", "email": "john@my-site.com"},
+    "alex": {"name": "Alex", "age": 33, "phone": "+11111111111", "email": "alex@example.com"},
+    "john": {"name": "John", "age": 25, "phone": "+10000000000", "email": "john@example.com"},
 }
 
 
