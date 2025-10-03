@@ -47,9 +47,7 @@ async def user(user_name: str) -> dict:
 
 @app.get("/user/profile/{username}")
 async def login(
-    username: Annotated[
-        str, Path(min_length=3, max_length=15, pattern="^M|s$", description="Enter your username", example="Maksim")
-    ],
+    username: Annotated[str, Path(min_length=3, max_length=15, pattern="^M|s$", description="Enter your username")],
     age: Annotated[int | None, Query(ge=0, le=100, description="Enter your age")] = None,
 ) -> dict:
     return {"user": username, "age": age}
@@ -58,7 +56,7 @@ async def login(
 @app.get("/user")
 async def search(
     people: Annotated[
-        list[str], Query(min_length=1, max_length=5, description="list of user names", example=["Tom", "Sam"])
+        list[str], Query(min_length=1, max_length=5, description="list of user names", examples=["Tom", "Sam"])
     ],
 ) -> dict:
     return {"user": people}
